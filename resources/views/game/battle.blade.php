@@ -93,7 +93,42 @@
             margin-bottom: 24px;
         }
 
-        .create-box form,
+        .create-form {
+            display: flex;
+            align-items: end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 800;
+            opacity: .75;
+        }
+
+        .field select {
+            height: 48px;
+            min-width: 180px;
+            padding: 0 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .08);
+            color: white;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .field select option {
+            color: black;
+        }
+
         .room form {
             margin: 0;
         }
@@ -108,6 +143,8 @@
             cursor: pointer;
             font-size: 15px;
             transition: .18s ease;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn:hover {
@@ -143,6 +180,16 @@
         h2 {
             margin: 0;
             font-size: 34px;
+            font-weight: 800;
+        }
+
+        .error {
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: rgba(239, 68, 68, .12);
+            border: 1px solid rgba(239, 68, 68, .35);
+            color: #fca5a5;
             font-weight: 800;
         }
 
@@ -194,7 +241,20 @@
                 border-radius: 22px;
             }
 
-            .create-box form,
+            .create-form {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .field {
+                width: 100%;
+            }
+
+            .field select {
+                width: 100%;
+            }
+
             .room form {
                 width: 100%;
             }
@@ -203,6 +263,7 @@
                 width: 100%;
                 font-size: 15px;
                 padding: 14px;
+                text-align: center;
             }
 
             .room {
@@ -255,7 +316,7 @@
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="logout-btn">
+                <button class="logout-btn" type="submit">
                     Cerrar sesión
                 </button>
             </form>
@@ -272,11 +333,27 @@
             Compite contra otros jugadores en tiempo real
         </div>
 
+        @if ($errors->any())
+            <div class="error">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
         <div class="create-box">
-            <form method="POST" action="{{ route('battle.create') }}">
+            <form method="POST" action="{{ route('battle.create') }}" class="create-form">
                 @csrf
 
-                <button class="btn">
+                <div class="field">
+                    <label for="word_length">Longitud de palabra</label>
+
+                    <select name="word_length" id="word_length" required>
+                        <option value="5">5 letras</option>
+                        <option value="6" selected>6 letras</option>
+                        <option value="7">7 letras</option>
+                    </select>
+                </div>
+
+                <button class="btn" type="submit">
                     Crear sala
                 </button>
             </form>
@@ -288,36 +365,35 @@
 
             @forelse ($rooms as $room)
 
-            <div class="room">
+                <div class="room">
 
-                <div>
-                    <div class="code">
-                        {{ $room->code }}
+                    <div>
+                        <div class="code">
+                            {{ $room->code }}
+                        </div>
+
+                        <div class="status">
+                            {{ $room->word_length }} letras · {{ $room->players_count }}/2 jugadores
+                        </div>
                     </div>
 
-                    <div class="status">
-                        {{ $room->word_length }} letras · {{ $room->players_count }}/2 jugadores
-                    </div>
+                    <form method="POST" action="{{ route('battle.join', $room) }}">
+                        @csrf
+
+                        <button class="btn" type="submit">
+                            Unirse
+                        </button>
+                    </form>
+
                 </div>
-
-                <form method="POST" action="{{ route('battle.join', $room) }}">
-                    @csrf
-
-                    <button class="btn">
-                        Unirse
-                    </button>
-                </form>
-
-            </div>
 
             @empty
 
-            <p>No hay salas disponibles.</p>
+                <p>No hay salas disponibles.</p>
 
             @endforelse
 
         </div>
-
     </div>
 
 </body>

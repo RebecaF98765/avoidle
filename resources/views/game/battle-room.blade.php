@@ -6,8 +6,8 @@
     <title>Sala Battle - Avoidle</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    @if ($room->status === 'waiting')
-    <meta http-equiv="refresh" content="3">
+    @if (in_array($room->status, ['waiting', 'active']))
+        <meta http-equiv="refresh" content="3">
     @endif
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -23,17 +23,19 @@
             font-family: Inter, system-ui;
             color: white;
             background:
-                radial-gradient(circle at 70% 30%, rgba(255, 120, 0, 0.22), transparent 40%),
-                radial-gradient(circle at 20% 80%, rgba(120, 0, 255, 0.22), transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(255, 120, 0, .22), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(120, 0, 255, .22), transparent 40%),
                 #09090f;
         }
 
         .nav {
-            height: 72px;
+            min-height: 72px;
             padding: 0 42px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .logo {
@@ -47,6 +49,7 @@
             display: flex;
             gap: 28px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .nav-links a,
@@ -58,6 +61,7 @@
             background: none;
             border: none;
             cursor: pointer;
+            font-size: 15px;
         }
 
         .page {
@@ -68,9 +72,10 @@
 
         .title {
             text-align: center;
-            font-size: 54px;
+            font-size: clamp(42px, 6vw, 54px);
             font-weight: 800;
             margin-bottom: 8px;
+            line-height: 1;
         }
 
         .title span {
@@ -79,9 +84,10 @@
 
         .subtitle {
             text-align: center;
-            opacity: .7;
+            opacity: .72;
             font-weight: 700;
             margin-bottom: 34px;
+            line-height: 1.4;
         }
 
         .room-code {
@@ -123,11 +129,12 @@
         .player-status,
         .result-status {
             font-weight: 800;
-            opacity: .8;
+            opacity: .9;
             margin-bottom: 12px;
         }
 
-        .ready {
+        .ready,
+        .won {
             color: #22c55e;
         }
 
@@ -168,6 +175,7 @@
             cursor: pointer;
             font-size: 16px;
             text-decoration: none;
+            display: inline-block;
         }
 
         .btn.secondary {
@@ -194,40 +202,38 @@
             margin-bottom: 24px;
         }
 
-        @media (max-width: 760px) {
+        .waiting-box {
+            text-align: center;
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(250, 204, 21, .12);
+            border: 1px solid rgba(250, 204, 21, .35);
+            color: #fde68a;
+            font-weight: 800;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
 
+        .finish-box {
+            text-align: center;
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .12);
+            font-weight: 800;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 760px) {
             .grid,
             .results-grid {
                 grid-template-columns: 1fr;
             }
 
-            .title {
-                font-size: 40px;
-            }
-
-            .nav {
-                padding: 0 20px;
-            }
-
-            .nav-links {
-                gap: 14px;
-            }
-        }
-
-        .nav {
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 760px) {
-            body {
-                overflow-x: hidden;
-            }
-
             .nav {
                 height: auto;
                 padding: 16px 18px;
-                gap: 10px;
-                align-items: center;
             }
 
             .logo {
@@ -235,106 +241,44 @@
             }
 
             .nav-links {
-                gap: 10px;
-                flex-wrap: wrap;
+                gap: 12px;
                 justify-content: flex-end;
-                max-width: 180px;
             }
 
             .nav-links a,
             .logout-btn {
-                font-size: 11px;
-                text-align: right;
+                font-size: 12px;
             }
 
             .page {
                 padding: 18px 14px 34px;
             }
 
-            .title {
-                font-size: 38px;
-                line-height: 1;
-                margin-top: 12px;
-            }
-
-            .subtitle {
-                font-size: 14px;
-                line-height: 1.35;
-                max-width: 310px;
-                margin-left: auto;
-                margin-right: auto;
-                margin-bottom: 24px;
-            }
-
             .panel {
-                padding: 20px 18px;
+                padding: 20px;
                 border-radius: 24px;
-            }
-
-            .grid,
-            .results-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                margin-bottom: 20px;
             }
 
             .player-card,
             .result-card {
                 padding: 20px;
-                border-radius: 20px;
-            }
-
-            .player-name {
-                font-size: 24px;
-            }
-
-            .active-box {
-                padding: 18px;
-                border-radius: 18px;
-                margin-top: 18px;
-                margin-bottom: 18px;
-                font-size: 14px;
-            }
-
-            .info {
-                font-size: 14px;
-                line-height: 1.4;
-            }
-
-            .actions {
-                gap: 12px;
-                margin-top: 22px;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-                padding: 14px 18px;
-                font-size: 15px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .title {
-                font-size: 34px;
-            }
-
-            .panel {
-                padding: 18px 14px;
-            }
-
-            .player-name {
-                font-size: 22px;
-            }
-
-            .result-line {
-                font-size: 14px;
             }
         }
     </style>
 </head>
 
 <body>
+
+    @php
+        $currentPlayer = $room->players->firstWhere('user_id', auth()->id());
+        $currentGame = $currentPlayer?->game;
+
+        $currentFinished = $currentGame && in_array($currentGame->status, ['won', 'lost'], true);
+
+        $allFinished = $room->players->every(function ($player) {
+            return $player->game && in_array($player->game->status, ['won', 'lost'], true);
+        });
+    @endphp
 
     <div class="nav">
         <a href="{{ route('dashboard') }}" class="logo">AVOIDLE</a>
@@ -345,12 +289,12 @@
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="logout-btn">Cerrar sesión</button>
+                <button class="logout-btn" type="submit">Cerrar sesión</button>
             </form>
         </div>
     </div>
 
-    <div class="page">
+    <main class="page">
 
         <div class="title">
             Sala <span>Battle</span>
@@ -362,140 +306,195 @@
             · {{ $room->word_length }} letras
             · Estado:
             @if ($room->status === 'waiting')
-            esperando
+                esperando
             @elseif ($room->status === 'active')
-            en curso
+                en curso
             @else
-            finalizada
+                finalizada
             @endif
         </div>
 
         <div class="panel">
 
-            @if ($room->status !== 'finished')
+            @if ($room->status === 'waiting')
 
-            <div class="grid">
-                @foreach ($room->players as $player)
-                <div class="player-card">
-                    <div class="player-name">
-                        {{ $player->user->name }}
+                <div class="grid">
+                    @foreach ($room->players as $player)
+                        <div class="player-card">
+                            <div class="player-name">
+                                {{ $player->user->name }}
+                            </div>
+
+                            <div class="player-status {{ $player->ready ? 'ready' : 'waiting' }}">
+                                {{ $player->ready ? 'Listo' : 'Esperando' }}
+                            </div>
+                        </div>
+                    @endforeach
+
+                    @for ($i = $room->players->count(); $i < 2; $i++)
+                        <div class="player-card empty">
+                            Esperando jugador...
+                        </div>
+                    @endfor
+                </div>
+
+                <div class="info">
+                    Cuando los dos jugadores estén listos, la batalla empezará automáticamente.
+                </div>
+
+                <div class="actions">
+                    @if ($currentPlayer)
+                        <form method="POST" action="{{ route('battle.ready', $room) }}">
+                            @csrf
+                            <button class="btn" type="submit">
+                                {{ $currentPlayer->ready ? 'Cancelar listo' : 'Estoy listo' }}
+                            </button>
+                        </form>
+                    @endif
+
+                    <a href="{{ route('battle.index') }}" class="btn secondary">
+                        Volver
+                    </a>
+                </div>
+
+            @elseif ($room->status === 'active')
+
+                <div class="results-grid">
+                    @foreach ($room->players as $player)
+                        @php
+                            $playerGame = $player->game;
+                            $playerFinished = $playerGame && in_array($playerGame->status, ['won', 'lost'], true);
+                            $seconds = $player->time_seconds ?? 0;
+                            $timeFormatted = gmdate('H:i:s', $seconds);
+                        @endphp
+
+                        <div class="result-card">
+                            <div class="player-name">
+                                {{ $player->user->name }}
+                            </div>
+
+                            @if ($playerFinished)
+                                <div class="result-status {{ $playerGame->status === 'won' ? 'won' : 'lost' }}">
+                                    {{ $playerGame->status === 'won' ? 'Superado' : 'Perdido' }}
+                                </div>
+
+                                <div class="result-line">
+                                    Intentos: {{ $playerGame->attempts_count }}/6
+                                </div>
+
+                                <div class="result-line">
+                                    Tiempo: {{ $timeFormatted }}
+                                </div>
+
+                                <div class="result-line">
+                                    Puntos: {{ $playerGame->result?->score ?? 0 }}
+                                </div>
+                            @else
+                                <div class="result-status waiting">
+                                    Jugando...
+                                </div>
+
+                                <div class="result-line">
+                                    Intentos: {{ $playerGame?->attempts_count ?? 0 }}/6
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+
+                @if ($currentFinished && !$allFinished)
+
+                    <div class="waiting-box">
+                        Has terminado tu partida. Esperando a que el rival finalice...
                     </div>
 
-                    <div class="player-status {{ $player->ready ? 'ready' : 'waiting' }}">
-                        {{ $player->ready ? 'Listo' : 'Esperando' }}
+                    <div class="actions">
+                        <a href="{{ route('battle.index') }}" class="btn secondary">
+                            Volver
+                        </a>
                     </div>
-                </div>
-                @endforeach
 
-                @for ($i = $room->players->count(); $i < 2; $i++)
-                    <div class="player-card empty">
-                    Esperando jugador...
-            </div>
-            @endfor
-        </div>
+                @else
 
-        @if ($room->status === 'waiting')
+                    <div class="active-box">
+                        La batalla ha empezado.
+                    </div>
 
-        <div class="info">
-            Cuando haya 2 jugadores y ambos estén listos,
-            la batalla empezará automáticamente.
-        </div>
+                    <div class="actions">
+                        <a href="{{ route('battle.play', $room) }}" class="btn">
+                            Entrar a batalla
+                        </a>
 
-        <div class="actions">
-            <form method="POST" action="{{ route('battle.ready', $room) }}">
-                @csrf
+                        <a href="{{ route('battle.index') }}" class="btn secondary">
+                            Volver
+                        </a>
+                    </div>
 
-                @php
-                $currentPlayer = $room->players->firstWhere('user_id', auth()->id());
-                @endphp
+                @endif
 
-                <button class="btn">
-                    {{ $currentPlayer?->ready ? 'Cancelar listo' : 'Estoy listo' }}
-                </button>
-            </form>
+            @else
 
-            <a href="{{ route('battle.index') }}" class="btn secondary">
-                Volver
-            </a>
-        </div>
-
-        @elseif ($room->status === 'active')
-
-        <div class="active-box">
-            La batalla ha empezado.
-        </div>
-
-        <div class="actions">
-            <a href="{{ route('battle.play', $room) }}" class="btn">
-                Entrar a batalla
-            </a>
-
-            <a href="{{ route('battle.index') }}" class="btn secondary">
-                Volver
-            </a>
-        </div>
-
-        @endif
-
-        @else
-
-        <div class="active-box">
-            Batalla finalizada
-        </div>
-
-        <div class="results-grid">
-            @foreach ($room->players as $player)
-            <div class="result-card">
-                <div class="player-name">
-                    {{ $player->user->name }}
+                <div class="finish-box">
+                    Batalla finalizada
                 </div>
 
-                <div class="result-status {{ $player->won ? 'ready' : 'lost' }}">
-                    {{ $player->won ? 'Superado' : 'Perdido' }}
+                <div class="results-grid">
+                    @foreach ($room->players as $player)
+                        @php
+                            $playerGame = $player->game;
+                            $seconds = $player->time_seconds ?? 0;
+                            $timeFormatted = gmdate('H:i:s', $seconds);
+                        @endphp
+
+                        <div class="result-card">
+                            <div class="player-name">
+                                {{ $player->user->name }}
+                            </div>
+
+                            <div class="result-status {{ $playerGame?->status === 'won' ? 'won' : 'lost' }}">
+                                @if ($playerGame?->status === 'won')
+                                    Superado
+                                @elseif ($playerGame?->status === 'lost')
+                                    Perdido
+                                @else
+                                    Sin resultado
+                                @endif
+                            </div>
+
+                            <div class="result-line">
+                                Intentos: {{ $playerGame?->attempts_count ?? 0 }}/6
+                            </div>
+
+                            <div class="result-line">
+                                Tiempo: {{ $timeFormatted }}
+                            </div>
+
+                            <div class="result-line">
+                                Puntos: {{ $playerGame?->result?->score ?? 0 }}
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
 
-                <div class="result-line">
-                    Intentos: {{ $player->attempts_count }}/6
+                <div class="info">
+                    Palabra secreta: <strong>{{ strtoupper($room->word?->word) }}</strong>
                 </div>
 
-                <div class="result-line">
-                    @php
-                    $seconds = (int) round($player->time_seconds);
-                    $hours = floor($seconds / 3600);
-                    $minutes = floor(($seconds % 3600) / 60);
-                    $secs = $seconds % 60;
-                    @endphp
+                <div class="actions">
+                    <a href="{{ route('battle.index') }}" class="btn">
+                        Volver a Battle
+                    </a>
 
-                    Tiempo: {{ sprintf('%02d:%02d:%02d', $hours, $minutes, $secs) }}
+                    <a href="{{ route('dashboard') }}" class="btn secondary">
+                        Dashboard
+                    </a>
                 </div>
 
-                <div class="result-line">
-                    Puntos: {{ $player->game?->result?->score ?? 0 }}
-                </div>
-            </div>
-            @endforeach
+            @endif
+
         </div>
 
-        <div class="info">
-            Palabra secreta:
-            <strong>{{ strtoupper($room->word->word) }}</strong>
-        </div>
-
-        <div class="actions">
-            <a href="{{ route('battle.index') }}" class="btn">
-                Volver a Battle
-            </a>
-
-            <a href="{{ route('dashboard') }}" class="btn secondary">
-                Dashboard
-            </a>
-        </div>
-
-        @endif
-
-    </div>
-
-    </div>
+    </main>
 
 </body>
 

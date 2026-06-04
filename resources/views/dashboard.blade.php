@@ -105,13 +105,9 @@
         }
 
         .mode-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 0 35px rgba(255, 80, 0, 0.35);
-        }
-
-        .mode-card.primary {
             background: linear-gradient(135deg, #ff6a00, #ff2e00);
-            box-shadow: 0 0 30px rgba(255, 80, 0, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 0 35px rgba(255, 80, 0, 0.45);
         }
 
         .icon {
@@ -261,7 +257,7 @@
             </div>
 
             <div class="modes">
-                <a href="{{ route('daily.show') }}" class="mode-card primary">
+                <a href="{{ route('daily.show') }}" class="mode-card">
                     <div class="icon">🟢</div>
                     <div class="mode-title">Daily</div>
                     <div class="mode-text">
@@ -273,7 +269,7 @@
                     <div class="icon">⚔️</div>
                     <div class="mode-title">Battle</div>
                     <div class="mode-text">
-                        Próximamente podrás competir contra otros jugadores.
+                        Prueba a competir contra otros jugadores.
                     </div>
                 </a>
 

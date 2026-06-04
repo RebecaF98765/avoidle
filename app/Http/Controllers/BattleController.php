@@ -26,16 +26,25 @@ class BattleController extends Controller
         return view('game.battle', compact('rooms'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
+        $request->validate([
+            'word_length' => ['required', 'integer', 'in:5,6,7'],
+        ], [
+            'word_length.required' => 'Debes elegir la longitud de la palabra.',
+            'word_length.in' => 'La longitud debe ser de 5, 6 o 7 letras.',
+        ]);
+
+        $length = (int) $request->word_length;
+
         $word = Word::where('language', 'es')
-            ->whereIn('length', [5, 6, 7])
+            ->where('length', $length)
             ->inRandomOrder()
             ->first();
 
         if (!$word) {
             return back()->withErrors([
-                'battle' => 'No hay palabras disponibles para crear una sala.',
+                'battle' => 'No hay palabras disponibles para crear una sala con esa longitud.',
             ]);
         }
 
@@ -258,6 +267,10 @@ class BattleController extends Controller
         }
 
         $this->finishRoomIfNeeded($room);
+
+        if ($game->status !== 'active') {
+            return redirect()->route('battle.show', $room);
+        }
 
         return redirect()->route('battle.play', $room);
     }
